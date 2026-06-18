@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมคำนวณเลข</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">โปรแกรมคำนวณเลข</h1>
+        
+        <div class="space-y-4">
+            <input type="number" id="num1" placeholder="เลขตัวที่ 1" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+            <input type="number" id="num2" placeholder="เลขตัวที่ 2" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+            
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="calculate('+')" class="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 font-bold text-xl">+</button>
+                <button onclick="calculate('-')" class="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 font-bold text-xl">-</button>
+                <button onclick="calculate('*')" class="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 font-bold text-xl">×</button>
+                <button onclick="calculate('/')" class="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 font-bold text-xl">÷</button>
+            </div>
+        </div>
+
+        <div id="result" class="mt-6 text-center text-xl font-bold text-gray-700 p-3 bg-gray-50 rounded-lg border">
+            ผลลัพธ์: -
+        </div>
+    </div>
+
+    <script>
+        function calculate(operator) {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(num1) || isNaN(num2)) {
+                resultDiv.innerText = "กรุณากรอกตัวเลขให้ครบ";
+                resultDiv.classList.add('text-red-500');
+                return;
+            }
+
+            let result;
+            switch(operator) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': 
+                    if (num2 === 0) {
+                        resultDiv.innerText = "ห้ามหารด้วยศูนย์";
+                        resultDiv.classList.add('text-red-500');
+                        return;
+                    }
+                    result = num1 / num2; 
+                    break;
+            }
+            
+            resultDiv.innerText = "ผลลัพธ์: " + result;
+            resultDiv.classList.remove('text-red-500');
+        }
+    </script>
+</body>
+</html>
